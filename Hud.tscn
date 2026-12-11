@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://bnyxodb80kumu"]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_hud"]
+[ext_resource type="FontFile" uid="uid://f541dmvbw3u5" path="res://Textures/augiepixel.ttf" id="2_augie"]
+[ext_resource type="Texture2D" path="res://Textures/hotbar-apple.png" id="3_apple"]
+[ext_resource type="PackedScene" path="res://hotbar_slot.tscn" id="4_slot"]
+
+[sub_resource type="Theme" id="Theme_hud"]
+default_font = ExtResource("2_augie")
+Label/colors/font_outline_color = Color(0.013, 0.034, 0.027, 1)
+Label/constants/outline_size = 8
+
+[sub_resource type="Gradient" id="Gradient_soul_empty"]
+colors = PackedColorArray(0.08, 0.2, 0.25, 1, 0.11, 0.26, 0.3, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_soul_empty"]
+gradient = SubResource("Gradient_soul_empty")
+width = 112
+height = 148
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_soul_fill"]
+colors = PackedColorArray(0.75, 1, 0.9, 1, 0.08, 0.7, 0.77, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_soul_fill"]
+gradient = SubResource("Gradient_soul_fill")
+width = 112
+height = 148
+fill_to = Vector2(0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1277273475]
+script = ExtResource("1_hud")
+apple_icon = ExtResource("3_apple")
+
+[node name="Overlay" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+theme = SubResource("Theme_hud")
+
+[node name="SoulVessel" type="Control" parent="Overlay"]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 180.0
+offset_bottom = 226.0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Overlay/SoulVessel"]
+anchor_right = 1.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.75, 1, 0.9, 1)
+theme_override_font_sizes/font_size = 39
+text = "SOUL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Meter" type="TextureProgressBar" parent="Overlay/SoulVessel"]
+offset_left = 20.0
+offset_top = 51.0
+offset_right = 132.0
+offset_bottom = 199.0
+mouse_filter = 2
+max_value = 20.0
+fill_mode = 3
+texture_under = SubResource("Texture_soul_empty")
+texture_progress = SubResource("Texture_soul_fill")
+
+[node name="WantedRow" type="HBoxContainer" parent="Overlay"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -470.0
+offset_top = 23.0
+offset_right = -40.0
+offset_bottom = 92.0
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 20
+
+[node name="Wanted" type="Label" parent="Overlay/WantedRow"]
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.85, 0.92, 0.89, 1)
+theme_override_font_sizes/font_size = 42
+text = "WANTED"
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="Overlay/WantedRow"]
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="RoundTime" type="Label" parent="Overlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.85, 0.92, 0.89, 1)
+theme_override_font_sizes/font_size = 44
+text = "TIME   5:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AppleTotal" type="Label" parent="Overlay"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 76.0
+offset_right = 250.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(1, 0.73, 0.63, 1)
+theme_override_font_sizes/font_size = 44
+text = "APPLES EATEN   0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hotbar" type="HBoxContainer" parent="Overlay"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -553.0
+offset_top = -152.0
+offset_right = 553.0
+offset_bottom = -26.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="PrimaryApple" parent="Overlay/Hotbar" instance=ExtResource("4_slot")]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Scroll" type="ScrollContainer" parent="Overlay/Hotbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_scroll_mode = 0
+
+[node name="Slots" type="HBoxContainer" parent="Overlay/Hotbar/Scroll"]
+theme_override_constants/separation = 5
+
+[node name="RoundEnd" type="Control" parent="Overlay"]
+z_index = 2
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -155.0
+offset_right = 480.0
+offset_bottom = 155.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Overlay/RoundEnd"]
+anchor_right = 1.0
+offset_top = 32.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.78, 0.43, 1)
+theme_override_font_sizes/font_size = 88
+theme_override_constants/outline_size = 16
+text = "ROUND OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="Overlay/RoundEnd"]
+anchor_right = 1.0
+offset_top = 167.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 47
+text = "R to replay   /   Esc for menu"
+horizontal_alignment = 1
+vertical_alignment = 1

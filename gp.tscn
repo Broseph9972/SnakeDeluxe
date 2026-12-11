@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dacv48vkcriu"]
+
+[ext_resource type="Script" uid="uid://b85awrfm6onn8" path="res://gp.gd" id="1_010en"]
+[ext_resource type="PackedScene" uid="uid://b50b3u3j48dg2" path="res://head.tscn" id="2_pcfno"]
+[ext_resource type="Script" uid="uid://d1d6l2c7ikqr2" path="res://bounds.gd" id="3_eemb6"]
+[ext_resource type="Texture2D" uid="uid://cir42michbc0y" path="res://Textures/apple.png" id="4_apple"]
+[ext_resource type="Texture2D" uid="uid://16td8hk0djcv" path="res://Textures/Frame.png" id="5_frame"]
+[ext_resource type="PackedScene" uid="uid://bnyxodb80kumu" path="res://Hud.tscn" id="6_hud"]
+
+[node name="GP" type="Node2D" unique_id=1603287139]
+texture_filter = 1
+script = ExtResource("1_010en")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=366477320]
+texture_repeat = 2
+scale = Vector2(4, 4)
+texture = ExtResource("5_frame")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 400, 400)
+
+[node name="Body" type="Node2D" parent="." unique_id=988955547]
+
+[node name="Head" parent="." unique_id=1974818948 instance=ExtResource("2_pcfno")]
+unique_name_in_owner = true
+z_index = 1
+position = Vector2(780, 780)
+
+[node name="Bounds" type="Node2D" parent="." unique_id=1418510583]
+unique_name_in_owner = true
+position = Vector2(192, -224)
+script = ExtResource("3_eemb6")
+
+[node name="LowRight" type="Marker2D" parent="Bounds" unique_id=86937978]
+position = Vector2(1620, 1620)
+
+[node name="UpLeft" type="Marker2D" parent="Bounds" unique_id=552195451]
+position = Vector2(20, 20)
+
+[node name="Apple" type="Sprite2D" parent="." unique_id=2021642437]
+scale = Vector2(2, 2)
+texture = ExtResource("4_apple")
+
+[node name="HUD" parent="." unique_id=741410737 instance=ExtResource("6_hud")]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b50b3u3j48dg2"]
+
+[ext_resource type="Script" uid="uid://c35jlngfiheef" path="res://head.gd" id="1_hukeq"]
+[ext_resource type="Texture2D" uid="uid://d4gj4wtplm0dj" path="res://Textures/Head.png" id="2_pij62"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1pir"]
+
+[node name="Head" type="Area2D" unique_id=1974818948]
+script = ExtResource("1_hukeq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1566410382]
+scale = Vector2(4, 4)
+texture = ExtResource("2_pij62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2081519115]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_p1pir")
