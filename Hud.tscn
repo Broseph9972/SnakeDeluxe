@@ -36,8 +36,18 @@ texture_filter = 1
 theme = SubResource("Theme_hud")
 
 [node name="SoulVessel" parent="Overlay" instance=ExtResource("SoulVessel")]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 180.0
+offset_bottom = 191.0
 
 [node name="WantedRow" parent="Overlay" instance=ExtResource("WantedRow")]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -470.0
+offset_top = 23.0
+offset_right = -40.0
+offset_bottom = 92.0
 
 [node name="RoundTime" type="Label" parent="Overlay"]
 anchor_left = 0.5
@@ -66,6 +76,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Hotbar" parent="Overlay" instance=ExtResource("Hotbar")]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -555.0
+offset_top = -252.0
+offset_right = 555.0
+offset_bottom = -6.0
 
 [node name="RoundEnd" type="Control" parent="Overlay"]
 z_index = 2
@@ -102,18 +120,38 @@ vertical_alignment = 1
 
 
 [node name="Masks" parent="Overlay" instance=ExtResource("Masks")]
+offset_left = 188.0
+offset_top = 28.0
+offset_right = 505.0
+offset_bottom = 86.0
 visible = false
 
 [node name="Rings" parent="Overlay" instance=ExtResource("Rings")]
+offset_left = 26.0
+offset_top = 254.0
+offset_right = 310.0
+offset_bottom = 318.0
 visible = false
 
 [node name="Power" parent="Overlay" instance=ExtResource("Power")]
+offset_left = 1370.0
+offset_top = 135.0
+offset_right = 1575.0
+offset_bottom = 340.0
 visible = false
 
 [node name="Boss" parent="Overlay" instance=ExtResource("Boss")]
+offset_left = 100.0
+offset_top = 1250.0
+offset_right = 1500.0
+offset_bottom = 1346.0
 visible = false
 
 [node name="Style" parent="Overlay" instance=ExtResource("Style")]
+offset_left = 1220.0
+offset_top = 385.0
+offset_right = 1570.0
+offset_bottom = 635.0
 visible = false
 
 [node name="StyleHint" type="ColorRect" parent="."]
@@ -143,18 +181,38 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Alert" parent="Overlay" instance=ExtResource("Alert")]
+offset_left = 1450.0
+offset_top = 685.0
+offset_right = 1548.0
+offset_bottom = 853.0
 visible = false
 
 [node name="Actions" parent="Overlay" instance=ExtResource("Actions")]
+offset_left = 500.0
+offset_top = 1190.0
+offset_right = 1100.0
+offset_bottom = 1249.0
 visible = false
 
 [node name="Portrait" parent="Overlay" instance=ExtResource("Portrait")]
+offset_left = 20.0
+offset_top = 1420.0
+offset_right = 220.0
+offset_bottom = 1567.0
 visible = false
 
 [node name="Victory" parent="Overlay" instance=ExtResource("Victory")]
+offset_left = 283.0
+offset_top = 450.0
+offset_right = 1317.0
+offset_bottom = 800.0
 visible = false
 z_index = 1
 
 [node name="Defeat" parent="Overlay" instance=ExtResource("Defeat")]
+offset_left = 0.0
+offset_top = 655.0
+offset_right = 1600.0
+offset_bottom = 831.0
 visible = false
 z_index = 1

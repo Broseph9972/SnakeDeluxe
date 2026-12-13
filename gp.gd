@@ -43,6 +43,7 @@ func _ready() -> void:
 
 
 func start_round() -> void:
+	$Music.play()
 	var settings := PLAYTEST_SETTINGS.read()
 	round_time_left = settings["round_seconds"]
 	hud.start_round(

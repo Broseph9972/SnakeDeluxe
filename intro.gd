@@ -50,7 +50,10 @@ func _physics_process(delta: float) -> void:
 	if steps == int(path.length()):
 		steps = 0
 		leg += 1
-		if move_dir == Vector2.DOWN:
+		if leg == 1:
+			# The remaining route lasts 3.4 seconds, just under the intro length.
+			$IntroMusic.play()
+		elif move_dir == Vector2.DOWN:
 			wait_left = 0.8
 		elif leg == ROUTE.size() - 1:
 			var fade := create_tween().set_parallel()
@@ -58,7 +61,13 @@ func _physics_process(delta: float) -> void:
 			fade.tween_property($Caption/Wish, "modulate:a", 0.0, 0.6).set_delay(0.25)
 		elif leg == ROUTE.size():
 			$Caption.hide()
+			var music: AudioStreamPlayer = $Music
+			var level := music.volume_linear
+			music.volume_linear = 0.0
 			start_round()
+			var blend := create_tween().set_parallel()
+			blend.tween_property($IntroMusic, "volume_linear", 0.0, 0.07)
+			blend.tween_property(music, "volume_linear", level, 0.07)
 			hud.show()
 			apple.modulate.a = 0.0
 			create_tween().tween_property(apple, "modulate:a", 1.0, 0.15)

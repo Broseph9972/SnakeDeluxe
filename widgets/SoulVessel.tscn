@@ -6,10 +6,6 @@ atlas = ExtResource("soul")
 region = Rect2(0, 0, 24, 24)
 
 [node name="SoulVessel" type="Control"]
-offset_left = 28.0
-offset_top = 20.0
-offset_right = 180.0
-offset_bottom = 191.0
 mouse_filter = 2
 
 [node name="Caption" type="Label" parent="."]

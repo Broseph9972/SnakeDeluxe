@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://widgets/Style.gd" id="1"]
 
 [node name="Style" type="Control"]
-offset_left = 1220.0
-offset_top = 385.0
-offset_right = 1570.0
-offset_bottom = 635.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = 8

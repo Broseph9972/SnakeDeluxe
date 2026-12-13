@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://widgets/Masks.gd" id="1"]
 
 [node name="Masks" type="Control"]
-offset_left = 188.0
-offset_top = 28.0
-offset_right = 505.0
-offset_bottom = 86.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = -1

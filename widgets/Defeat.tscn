@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://widgets/Defeat.gd" id="1"]
 
 [node name="Defeat" type="Control"]
-offset_left = 0.0
-offset_top = 655.0
-offset_right = 1600.0
-offset_bottom = 831.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = 0

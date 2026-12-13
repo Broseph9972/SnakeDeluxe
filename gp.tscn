@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cir42michbc0y" path="res://Textures/apple.png" id="4_apple"]
 [ext_resource type="Texture2D" uid="uid://16td8hk0djcv" path="res://Textures/Frame.png" id="5_frame"]
 [ext_resource type="PackedScene" uid="uid://bnyxodb80kumu" path="res://Hud.tscn" id="6_hud"]
+[ext_resource type="AudioStream" path="res://music/jollyswingloop.mp3" id="7_music"]
 
 [node name="GP" type="Node2D" unique_id=1603287139]
 texture_filter = 1
@@ -44,3 +45,8 @@ scale = Vector2(2, 2)
 texture = ExtResource("4_apple")
 
 [node name="HUD" parent="." unique_id=741410737 instance=ExtResource("6_hud")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_music")
+volume_db = -8.0
+playback_type = 1

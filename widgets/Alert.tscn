@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://widgets/Alert.gd" id="1"]
 
 [node name="Alert" type="Control"]
-offset_left = 1450.0
-offset_top = 685.0
-offset_right = 1548.0
-offset_bottom = 853.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = 9

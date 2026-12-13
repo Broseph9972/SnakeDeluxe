@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" path="res://intro.gd" id="intro"]
 [ext_resource type="PackedScene" path="res://gp.tscn" id="game"]
+[ext_resource type="AudioStream" path="res://music/jollyswingintro.mp3" id="music"]
 
 [node name="Intro" instance=ExtResource("game")]
 script = ExtResource("intro")
+
+[node name="IntroMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+volume_db = -8.0
+playback_type = 1
 
 [node name="Caption" type="CanvasLayer" parent="."]
 

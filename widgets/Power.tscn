@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://widgets/Power.gd" id="1"]
 
 [node name="Power" type="Control"]
-offset_left = 1370.0
-offset_top = 135.0
-offset_right = 1575.0
-offset_bottom = 340.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = 4
