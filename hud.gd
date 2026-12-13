@@ -6,9 +6,6 @@ const VISIBLE_SLOT_COUNT := 9
 const CARROT := preload("res://Textures/carrot.png")
 const PICKAXE := preload("res://Textures/iron_pickaxe.png")
 @export var apple_icon: Texture2D
-@export var filled_star_icon: Texture2D
-@export var empty_star_icon: Texture2D
-
 var star_thresholds: Array
 var duration := 1
 var elapsed := 0.0
@@ -37,19 +34,10 @@ func start_round(thresholds: Array, _reward_interval: int, seconds: int, soul_ca
 	set_time_left(seconds)
 	hotbar.get_h_scroll_bar().focus_mode = Control.FOCUS_NONE
 	for _threshold in star_thresholds:
-		var star := TextureRect.new()
-		star.custom_minimum_size.x = 46
-		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		star.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var star := Control.new()
+		star.custom_minimum_size = Vector2(46, 46)
 		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var glyph := Label.new()
-		glyph.text = "★"
-		glyph.add_theme_font_size_override("font_size", 40)
-		glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		star.add_child(glyph)
-		glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		star.draw.connect(draw_star.bind(star))
 		stars.add_child(star)
 
 	for index in range(VISIBLE_SLOT_COUNT - 1):
@@ -61,6 +49,14 @@ func start_round(thresholds: Array, _reward_interval: int, seconds: int, soul_ca
 	set_slot_icon(positions[0], "Carrot", CARROT)
 	set_slot_icon(positions[1], "Iron Pickaxe", PICKAXE)
 	set_apples_eaten(0)
+
+func draw_star(star: Control) -> void:
+	var points := PackedVector2Array()
+	for i in range(10):
+		var radius := 21.0 if i % 2 == 0 else 9.5
+		points.append(star.size * 0.5 + Vector2.UP.rotated(i * PI / 5.0) * radius)
+	star.draw_colored_polygon(points, Color.WHITE)
+
 
 func set_time_left(seconds: int) -> void:
 	elapsed = 1.0 - float(seconds) / duration
@@ -108,11 +104,8 @@ func set_apples_eaten(total: int) -> void:
 	apple_total.text = "APPLES EATEN   %d" % total
 	for index in range(star_thresholds.size()):
 		var earned: bool = total >= star_thresholds[index]
-		var star := stars.get_child(index) as TextureRect
-		star.texture = filled_star_icon if earned else empty_star_icon
-		var glyph := star.get_child(0) as Label
-		glyph.visible = star.texture == null
-		glyph.add_theme_color_override("font_color", Color("#ffc86d") if earned else Color("#48605e"))
+		var star := stars.get_child(index) as Control
+		star.modulate = Color("#ffc86d") if earned else Color("#48605e")
 
 	primary_apple_slot.get_node("Count").text = str(total)
 
