@@ -32,12 +32,6 @@ var round_time_left := 0.0
 
 
 func _ready() -> void:
-	var settings := PLAYTEST_SETTINGS.read()
-	round_time_left = settings["round_seconds"]
-	hud.start_round(
-		settings["star_thresholds"], settings["apples_per_hud_item"],
-		ceili(round_time_left), settings["apples_per_full_soul"]
-	)
 	head.rotation = Vector2.LEFT.angle_to(move_dir)
 	for index in range(1, START_LENGTH):
 		var segment := make_body_segment()
@@ -45,9 +39,19 @@ func _ready() -> void:
 		segment.rotation = head.rotation
 		segment.texture = TAIL_TEXTURE if index == START_LENGTH - 1 else BODY_TEXTURE
 		body.append(segment)
+	start_round()
+
+
+func start_round() -> void:
+	var settings := PLAYTEST_SETTINGS.read()
+	round_time_left = settings["round_seconds"]
+	hud.start_round(
+		settings["star_thresholds"], settings["apples_per_hud_item"],
+		ceili(round_time_left), settings["apples_per_full_soul"]
+	)
 	spawn_apple()
 	update_head_mouth()
-	hud.track_board(head.position, apple.position, move_dir)
+	hud.track_board(head.global_position, apple.global_position)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -56,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if round_time_left <= 0.0:
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
-			get_tree().reload_current_scene()
+			get_tree().change_scene_to_file("res://gp.tscn")
 		return
 	if pending_direction != Vector2.ZERO:
 		return
@@ -98,13 +102,20 @@ func update_snake() -> void:
 	head.rotation = Vector2.LEFT.angle_to(move_dir)
 
 	update_body(previous_direction, ate_apple)
+	if apple.visible:
+		var span := Vector2(bounds.x_max - bounds.x_min, bounds.y_max - bounds.y_min)
+		hud.style.record_step(
+			Vector2i(head.last_position / CELL_SIZE), Vector2i(head.position / CELL_SIZE),
+			Vector2i(apple.position / CELL_SIZE), Vector2i(span / CELL_SIZE),
+			int(previous_direction.cross(move_dir))
+		)
 	if ate_apple:
 		apples_eaten += 1
 		hud.set_apples_eaten(apples_eaten)
 		spawn_apple()
 		head.show_bite()
 	update_head_mouth()
-	hud.track_board(head.position, apple.position, move_dir)
+	hud.track_board(head.global_position, apple.global_position)
 
 
 func next_head_position() -> Vector2:

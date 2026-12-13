@@ -9,15 +9,18 @@
 
 [node name="GP" type="Node2D" unique_id=1603287139]
 texture_filter = 1
+position = Vector2(-800, -800)
+scale = Vector2(2, 2)
 script = ExtResource("1_010en")
 
 [node name="Frame" type="Sprite2D" parent="." unique_id=366477320]
 texture_repeat = 2
+position = Vector2(400, 400)
 scale = Vector2(4, 4)
 texture = ExtResource("5_frame")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 400, 400)
+region_rect = Rect2(0, 0, 200, 200)
 
 [node name="Body" type="Node2D" parent="." unique_id=988955547]
 
@@ -28,14 +31,13 @@ position = Vector2(780, 780)
 
 [node name="Bounds" type="Node2D" parent="." unique_id=1418510583]
 unique_name_in_owner = true
-position = Vector2(192, -224)
 script = ExtResource("3_eemb6")
 
 [node name="LowRight" type="Marker2D" parent="Bounds" unique_id=86937978]
-position = Vector2(1620, 1620)
+position = Vector2(1220, 1220)
 
 [node name="UpLeft" type="Marker2D" parent="Bounds" unique_id=552195451]
-position = Vector2(20, 20)
+position = Vector2(420, 420)
 
 [node name="Apple" type="Sprite2D" parent="." unique_id=2021642437]
 scale = Vector2(2, 2)

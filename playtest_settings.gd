@@ -3,7 +3,7 @@ extends RefCounted
 const PATH := "res://playtest.json"
 const DEFAULTS := {
 	"star_thresholds": [1, 5, 10, 20, 40],
-	"round_seconds": 300,
+	"round_seconds": 180,
 	"apples_per_hud_item": 5,
 	"apples_per_full_soul": 20,
 }

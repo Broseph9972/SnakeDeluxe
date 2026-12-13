@@ -60,11 +60,13 @@ script = ExtResource("1_menu")
 
 [node name="Label" type="Label" parent="." unique_id=1722494410]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 1540.0
-offset_right = 686.0
-offset_bottom = 1601.0
-text = "Made By joseph and logan"
+offset_left = 24.0
+offset_top = 1408.0
+offset_right = 2211.0
+offset_bottom = 1676.0
+text = "Made by Joseph S. 
+Snake and apple sprites by Logan C.
+ Original (peak) Soundtrack by tarocat"
 
 [node name="Center" type="VBoxContainer" parent="." unique_id=808467470]
 layout_mode = 1

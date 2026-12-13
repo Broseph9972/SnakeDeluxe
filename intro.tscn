@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://intro.gd" id="intro"]
+[ext_resource type="PackedScene" path="res://gp.tscn" id="game"]
+
+[node name="Intro" instance=ExtResource("game")]
+script = ExtResource("intro")
+
+[node name="Caption" type="CanvasLayer" parent="."]
+
+[node name="Message" type="Label" parent="Caption"]
+anchor_right = 1.0
+offset_top = 150.0
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 80
+text = "you can't die in this snake game"
+horizontal_alignment = 1
+
+[node name="Wish" type="Label" parent="Caption"]
+anchor_right = 1.0
+offset_top = 265.0
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 70
+text = "have fun :)"
+horizontal_alignment = 1

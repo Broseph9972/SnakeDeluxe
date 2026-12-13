@@ -8,13 +8,9 @@
 [ext_resource type="PackedScene" path="res://widgets/SoulVessel.tscn" id="SoulVessel"]
 [ext_resource type="PackedScene" path="res://widgets/WantedRow.tscn" id="WantedRow"]
 [ext_resource type="PackedScene" path="res://widgets/Hotbar.tscn" id="Hotbar"]
-[ext_resource type="PackedScene" path="res://widgets/Compass.tscn" id="Compass"]
 [ext_resource type="PackedScene" path="res://widgets/Masks.tscn" id="Masks"]
-[ext_resource type="PackedScene" path="res://widgets/Progress.tscn" id="Progress"]
 [ext_resource type="PackedScene" path="res://widgets/Rings.tscn" id="Rings"]
-[ext_resource type="PackedScene" path="res://widgets/Damage.tscn" id="Damage"]
 [ext_resource type="PackedScene" path="res://widgets/Power.tscn" id="Power"]
-[ext_resource type="PackedScene" path="res://widgets/Shield.tscn" id="Shield"]
 [ext_resource type="PackedScene" path="res://widgets/Boss.tscn" id="Boss"]
 [ext_resource type="PackedScene" path="res://widgets/Style.tscn" id="Style"]
 [ext_resource type="PackedScene" path="res://widgets/Alert.tscn" id="Alert"]
@@ -51,7 +47,7 @@ offset_right = 190.0
 offset_bottom = 78.0
 theme_override_colors/font_color = Color(0.85, 0.92, 0.89, 1)
 theme_override_font_sizes/font_size = 44
-text = "TIME   5:00"
+text = "TIME   3:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -104,25 +100,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 
-[node name="Compass" parent="Overlay" instance=ExtResource("Compass")]
-visible = false
-
 [node name="Masks" parent="Overlay" instance=ExtResource("Masks")]
-visible = false
-
-[node name="Progress" parent="Overlay" instance=ExtResource("Progress")]
 visible = false
 
 [node name="Rings" parent="Overlay" instance=ExtResource("Rings")]
 visible = false
 
-[node name="Damage" parent="Overlay" instance=ExtResource("Damage")]
-visible = false
-
 [node name="Power" parent="Overlay" instance=ExtResource("Power")]
-visible = false
-
-[node name="Shield" parent="Overlay" instance=ExtResource("Shield")]
 visible = false
 
 [node name="Boss" parent="Overlay" instance=ExtResource("Boss")]

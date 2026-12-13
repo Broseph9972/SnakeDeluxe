@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://widgets/Boss.gd" id="1"]
 
 [node name="Boss" type="Control"]
-offset_left = 309.0
-offset_top = 1260.0
-offset_right = 1291.0
-offset_bottom = 1338.0
+offset_left = 100.0
+offset_top = 1250.0
+offset_right = 1500.0
+offset_bottom = 1346.0
 mouse_filter = 2
 script = ExtResource("1")
 unlock = 6

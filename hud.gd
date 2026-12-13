@@ -1,6 +1,7 @@
 class_name SnakeHud extends CanvasLayer
 
 const SLOT_SCENE := preload("res://hotbar_slot.tscn")
+const STYLE_SCRIPT := preload("res://widgets/Style.gd")
 const VISIBLE_SLOT_COUNT := 9
 const CARROT := preload("res://Textures/carrot.png")
 const PICKAXE := preload("res://Textures/iron_pickaxe.png")
@@ -12,7 +13,8 @@ var star_thresholds: Array
 var duration := 1
 var elapsed := 0.0
 var score := 0
-var heading := Vector2.RIGHT
+
+@onready var style: STYLE_SCRIPT = $Overlay/Style
 
 @onready var stars: HBoxContainer = $Overlay/WantedRow/Stars
 @onready var apple_total: Label = $Overlay/AppleTotal
@@ -80,17 +82,13 @@ func refresh_widgets() -> void:
 	$Overlay/Hotbar.visible = score >= 3
 	$Overlay/WantedRow.visible = score >= 4
 
-	$Overlay/Hotbar/Hunger.refresh(score, elapsed, heading)
 	for child in $Overlay.get_children():
 		if child.has_method("refresh") and child.z_index == 0:
-			child.refresh(score, elapsed, heading)
+			child.refresh(score, elapsed)
 	$Overlay/SoulVessel.visible = $Overlay/Masks.visible
 
 
-func track_board(head: Vector2, fruit: Vector2, direction: Vector2) -> void:
-	if direction != heading:
-		heading = direction
-		refresh_widgets()
+func track_board(head: Vector2, fruit: Vector2) -> void:
 	for child in $Overlay.get_children():
 		if child.visible:
 			var area: Rect2 = child.get_global_rect().grow(66)

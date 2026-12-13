@@ -2,7 +2,6 @@
 [ext_resource type="PackedScene" path="res://hotbar_slot.tscn" id="4_slot"]
 
 [ext_resource type="Texture2D" path="res://Textures/minecraft-hotbar.png" id="bar"]
-[ext_resource type="PackedScene" path="res://widgets/Hunger.tscn" id="hunger"]
 
 [node name="Hotbar" type="TextureRect"]
 texture_filter = 1
@@ -17,8 +16,6 @@ offset_bottom = -6.0
 mouse_filter = 2
 texture = ExtResource("bar")
 expand_mode = 1
-
-[node name="Hunger" parent="." instance=ExtResource("hunger")]
 
 [node name="PrimaryApple" parent="." instance=ExtResource("4_slot")]
 offset_left = 18.0
