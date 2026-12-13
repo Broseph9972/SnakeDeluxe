@@ -47,6 +47,7 @@ func _ready() -> void:
 		body.append(segment)
 	spawn_apple()
 	update_head_mouth()
+	hud.track_board(head.position, apple.position, move_dir)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -103,6 +104,7 @@ func update_snake() -> void:
 		spawn_apple()
 		head.show_bite()
 	update_head_mouth()
+	hud.track_board(head.position, apple.position, move_dir)
 
 
 func next_head_position() -> Vector2:
@@ -124,7 +126,6 @@ func update_body(previous_direction: Vector2, grew: bool) -> void:
 	if body.is_empty():
 		return
 
-	# Each segment keeps its shape until it becomes the tail or moves behind the head.
 	var neck := body[0]
 	neck.position = head.last_position
 	neck.rotation = Vector2.LEFT.angle_to(previous_direction)
@@ -141,7 +142,7 @@ func update_body(previous_direction: Vector2, grew: bool) -> void:
 	if body.size() > 1:
 		next_position = body[-2].position
 
-	# Use the shortest offset so adjacent cells across a seam still point at each other.
+	# the tail can be one tile away on the other side of the screen
 	var offset := next_position - tail.position
 	var half_width := (bounds.x_max - bounds.x_min) * 0.5
 	var half_height := (bounds.y_max - bounds.y_min) * 0.5

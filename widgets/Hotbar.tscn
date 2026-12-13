@@ -1,0 +1,37 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://hotbar_slot.tscn" id="4_slot"]
+
+[ext_resource type="Texture2D" path="res://Textures/minecraft-hotbar.png" id="bar"]
+[ext_resource type="PackedScene" path="res://widgets/Hunger.tscn" id="hunger"]
+
+[node name="Hotbar" type="TextureRect"]
+texture_filter = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -555.0
+offset_top = -252.0
+offset_right = 555.0
+offset_bottom = -6.0
+mouse_filter = 2
+texture = ExtResource("bar")
+expand_mode = 1
+
+[node name="Hunger" parent="." instance=ExtResource("hunger")]
+
+[node name="PrimaryApple" parent="." instance=ExtResource("4_slot")]
+offset_left = 18.0
+offset_top = 111.0
+offset_right = 138.0
+offset_bottom = 231.0
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 138.0
+offset_top = 111.0
+offset_right = 1098.0
+offset_bottom = 246.0
+vertical_scroll_mode = 0
+
+[node name="Slots" type="HBoxContainer" parent="Scroll"]
+theme_override_constants/separation = 0

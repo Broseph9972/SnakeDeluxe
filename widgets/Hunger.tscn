@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://widgets/Hunger.gd" id="1"]
+
+[node name="Hunger" type="Control"]
+offset_left = 624.0
+offset_top = 12.0
+offset_right = 1098.0
+offset_bottom = 54.0
+mouse_filter = 2
+script = ExtResource("1")
+unlock = 1

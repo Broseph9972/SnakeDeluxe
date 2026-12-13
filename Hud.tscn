@@ -2,31 +2,30 @@
 
 [ext_resource type="Script" path="res://hud.gd" id="1_hud"]
 [ext_resource type="FontFile" uid="uid://f541dmvbw3u5" path="res://Textures/augiepixel.ttf" id="2_augie"]
-[ext_resource type="Texture2D" path="res://Textures/hotbar-apple.png" id="3_apple"]
-[ext_resource type="PackedScene" path="res://hotbar_slot.tscn" id="4_slot"]
+[ext_resource type="Texture2D" uid="uid://cir42michbc0y" path="res://Textures/apple.png" id="3_apple"]
 
+
+[ext_resource type="PackedScene" path="res://widgets/SoulVessel.tscn" id="SoulVessel"]
+[ext_resource type="PackedScene" path="res://widgets/WantedRow.tscn" id="WantedRow"]
+[ext_resource type="PackedScene" path="res://widgets/Hotbar.tscn" id="Hotbar"]
+[ext_resource type="PackedScene" path="res://widgets/Compass.tscn" id="Compass"]
+[ext_resource type="PackedScene" path="res://widgets/Masks.tscn" id="Masks"]
+[ext_resource type="PackedScene" path="res://widgets/Progress.tscn" id="Progress"]
+[ext_resource type="PackedScene" path="res://widgets/Rings.tscn" id="Rings"]
+[ext_resource type="PackedScene" path="res://widgets/Damage.tscn" id="Damage"]
+[ext_resource type="PackedScene" path="res://widgets/Power.tscn" id="Power"]
+[ext_resource type="PackedScene" path="res://widgets/Shield.tscn" id="Shield"]
+[ext_resource type="PackedScene" path="res://widgets/Boss.tscn" id="Boss"]
+[ext_resource type="PackedScene" path="res://widgets/Style.tscn" id="Style"]
+[ext_resource type="PackedScene" path="res://widgets/Alert.tscn" id="Alert"]
+[ext_resource type="PackedScene" path="res://widgets/Actions.tscn" id="Actions"]
+[ext_resource type="PackedScene" path="res://widgets/Portrait.tscn" id="Portrait"]
+[ext_resource type="PackedScene" path="res://widgets/Victory.tscn" id="Victory"]
+[ext_resource type="PackedScene" path="res://widgets/Defeat.tscn" id="Defeat"]
 [sub_resource type="Theme" id="Theme_hud"]
 default_font = ExtResource("2_augie")
 Label/colors/font_outline_color = Color(0.013, 0.034, 0.027, 1)
 Label/constants/outline_size = 8
-
-[sub_resource type="Gradient" id="Gradient_soul_empty"]
-colors = PackedColorArray(0.08, 0.2, 0.25, 1, 0.11, 0.26, 0.3, 1)
-
-[sub_resource type="GradientTexture2D" id="Texture_soul_empty"]
-gradient = SubResource("Gradient_soul_empty")
-width = 112
-height = 148
-fill_to = Vector2(0, 1)
-
-[sub_resource type="Gradient" id="Gradient_soul_fill"]
-colors = PackedColorArray(0.75, 1, 0.9, 1, 0.08, 0.7, 0.77, 1)
-
-[sub_resource type="GradientTexture2D" id="Texture_soul_fill"]
-gradient = SubResource("Gradient_soul_fill")
-width = 112
-height = 148
-fill_to = Vector2(0, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=1277273475]
 script = ExtResource("1_hud")
@@ -39,54 +38,9 @@ mouse_filter = 2
 texture_filter = 1
 theme = SubResource("Theme_hud")
 
-[node name="SoulVessel" type="Control" parent="Overlay"]
-offset_left = 28.0
-offset_top = 20.0
-offset_right = 180.0
-offset_bottom = 226.0
-mouse_filter = 2
+[node name="SoulVessel" parent="Overlay" instance=ExtResource("SoulVessel")]
 
-[node name="Caption" type="Label" parent="Overlay/SoulVessel"]
-anchor_right = 1.0
-offset_bottom = 49.0
-theme_override_colors/font_color = Color(0.75, 1, 0.9, 1)
-theme_override_font_sizes/font_size = 39
-text = "SOUL"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Meter" type="TextureProgressBar" parent="Overlay/SoulVessel"]
-offset_left = 20.0
-offset_top = 51.0
-offset_right = 132.0
-offset_bottom = 199.0
-mouse_filter = 2
-max_value = 20.0
-fill_mode = 3
-texture_under = SubResource("Texture_soul_empty")
-texture_progress = SubResource("Texture_soul_fill")
-
-[node name="WantedRow" type="HBoxContainer" parent="Overlay"]
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -470.0
-offset_top = 23.0
-offset_right = -40.0
-offset_bottom = 92.0
-mouse_filter = 2
-alignment = 2
-theme_override_constants/separation = 20
-
-[node name="Wanted" type="Label" parent="Overlay/WantedRow"]
-mouse_filter = 1
-theme_override_colors/font_color = Color(0.85, 0.92, 0.89, 1)
-theme_override_font_sizes/font_size = 42
-text = "WANTED"
-vertical_alignment = 1
-
-[node name="Stars" type="HBoxContainer" parent="Overlay/WantedRow"]
-mouse_filter = 2
-theme_override_constants/separation = 2
+[node name="WantedRow" parent="Overlay" instance=ExtResource("WantedRow")]
 
 [node name="RoundTime" type="Label" parent="Overlay"]
 anchor_left = 0.5
@@ -114,29 +68,7 @@ text = "APPLES EATEN   0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Hotbar" type="HBoxContainer" parent="Overlay"]
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -553.0
-offset_top = -152.0
-offset_right = 553.0
-offset_bottom = -26.0
-mouse_filter = 2
-theme_override_constants/separation = 5
-
-[node name="PrimaryApple" parent="Overlay/Hotbar" instance=ExtResource("4_slot")]
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="Scroll" type="ScrollContainer" parent="Overlay/Hotbar"]
-layout_mode = 2
-size_flags_horizontal = 3
-vertical_scroll_mode = 0
-
-[node name="Slots" type="HBoxContainer" parent="Overlay/Hotbar/Scroll"]
-theme_override_constants/separation = 5
+[node name="Hotbar" parent="Overlay" instance=ExtResource("Hotbar")]
 
 [node name="RoundEnd" type="Control" parent="Overlay"]
 z_index = 2
@@ -170,3 +102,48 @@ theme_override_font_sizes/font_size = 47
 text = "R to replay   /   Esc for menu"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+
+[node name="Compass" parent="Overlay" instance=ExtResource("Compass")]
+visible = false
+
+[node name="Masks" parent="Overlay" instance=ExtResource("Masks")]
+visible = false
+
+[node name="Progress" parent="Overlay" instance=ExtResource("Progress")]
+visible = false
+
+[node name="Rings" parent="Overlay" instance=ExtResource("Rings")]
+visible = false
+
+[node name="Damage" parent="Overlay" instance=ExtResource("Damage")]
+visible = false
+
+[node name="Power" parent="Overlay" instance=ExtResource("Power")]
+visible = false
+
+[node name="Shield" parent="Overlay" instance=ExtResource("Shield")]
+visible = false
+
+[node name="Boss" parent="Overlay" instance=ExtResource("Boss")]
+visible = false
+
+[node name="Style" parent="Overlay" instance=ExtResource("Style")]
+visible = false
+
+[node name="Alert" parent="Overlay" instance=ExtResource("Alert")]
+visible = false
+
+[node name="Actions" parent="Overlay" instance=ExtResource("Actions")]
+visible = false
+
+[node name="Portrait" parent="Overlay" instance=ExtResource("Portrait")]
+visible = false
+
+[node name="Victory" parent="Overlay" instance=ExtResource("Victory")]
+visible = false
+z_index = 1
+
+[node name="Defeat" parent="Overlay" instance=ExtResource("Defeat")]
+visible = false
+z_index = 1

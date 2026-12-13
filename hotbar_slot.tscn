@@ -1,12 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://Textures/hotbar-slot.png" id="1_slot"]
-
-[sub_resource type="StyleBoxTexture" id="Style_slot"]
-texture = ExtResource("1_slot")
+[sub_resource type="StyleBoxEmpty" id="Style_slot"]
 
 [node name="HotbarSlot" type="Panel"]
-custom_minimum_size = Vector2(118, 118)
+custom_minimum_size = Vector2(120, 120)
 mouse_filter = 1
 theme_override_styles/panel = SubResource("Style_slot")
 

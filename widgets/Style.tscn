@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://widgets/Style.gd" id="1"]
+
+[node name="Style" type="Control"]
+offset_left = 1285.0
+offset_top = 426.0
+offset_right = 1590.0
+offset_bottom = 623.0
+mouse_filter = 2
+script = ExtResource("1")
+unlock = 8
