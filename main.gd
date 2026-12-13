@@ -2,6 +2,7 @@ extends Control
 
 
 func _ready() -> void:
+	$Center/Actions/Quit.visible = not OS.has_feature("web")
 	$Center/Actions/Play.grab_focus()
 
 

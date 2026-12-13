@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://widgets/Power.tscn" id="Power"]
 [ext_resource type="PackedScene" path="res://widgets/Boss.tscn" id="Boss"]
 [ext_resource type="PackedScene" path="res://widgets/Style.tscn" id="Style"]
+[ext_resource type="Texture2D" path="res://Textures/style-arrow.png" id="arrow"]
 [ext_resource type="PackedScene" path="res://widgets/Alert.tscn" id="Alert"]
 [ext_resource type="PackedScene" path="res://widgets/Actions.tscn" id="Actions"]
 [ext_resource type="PackedScene" path="res://widgets/Portrait.tscn" id="Portrait"]
@@ -114,6 +115,32 @@ visible = false
 
 [node name="Style" parent="Overlay" instance=ExtResource("Style")]
 visible = false
+
+[node name="StyleHint" type="ColorRect" parent="."]
+visible = false
+z_index = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+texture_filter = 1
+
+[node name="Arrow" type="TextureRect" parent="StyleHint"]
+offset_left = 1070.0
+offset_top = 225.0
+offset_right = 1550.0
+offset_bottom = 705.0
+texture = ExtResource("arrow")
+
+[node name="Message" type="Label" parent="StyleHint"]
+offset_left = 40.0
+offset_top = 306.0
+offset_right = 1050.0
+offset_bottom = 416.0
+theme_override_font_sizes/font_size = 78
+text = "pay attention to this one:"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Alert" parent="Overlay" instance=ExtResource("Alert")]
 visible = false

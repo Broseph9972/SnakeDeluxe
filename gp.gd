@@ -58,6 +58,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://main.tscn")
 		return
+	if hud.style_hint.visible:
+		return
 	if round_time_left <= 0.0:
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
 			get_tree().change_scene_to_file("res://gp.tscn")
@@ -74,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if hud.style_hint.visible:
+		return
 	var previous_seconds := ceili(round_time_left)
 	round_time_left = maxf(0.0, round_time_left - delta)
 	var seconds := ceili(round_time_left)
